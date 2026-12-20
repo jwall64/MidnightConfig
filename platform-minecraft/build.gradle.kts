@@ -14,9 +14,9 @@ Utils.setupResources(project, rootProject, "fabric.mod.json")
 
 dependencies {
 
-    val fabricApiVersion = "0.165.0+26.3"
+    val fabricApiVersion = "0.170.1+26.4.1"
 
-    minecraft("com.mojang:minecraft:26.3")
+    minecraft("com.mojang:minecraft:26.4.1")
     implementation("net.fabricmc:fabric-loader:0.20.1")
 
     // Fabric API
