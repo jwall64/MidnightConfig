@@ -6,6 +6,7 @@ rootProject.name = "midnightcfg"
 
 include("api")
 include("api-sql")
+include("api-sqlv2")
 
 include("codec-nbt")
 include("codec-json")

@@ -5,6 +5,11 @@ slf4j = "2.0.16"
 gson = "2.11.0"
 zstd = "1.5.6-5"
 
+h2 = "2.3.232"
+sqlite = "3.49.1.0"
+postgres = "42.7.5"
+mysql = "9.2.0"
+hikari = "7.1.0"
 
 [libraries]
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
@@ -14,3 +19,9 @@ slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 google-gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
+
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgres" }
+mysql-connector = { module = "com.mysql:mysql-connector-j", version.ref = "mysql" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
