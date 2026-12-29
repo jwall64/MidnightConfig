@@ -9,9 +9,9 @@ import org.junit.jupiter.api.Test;
 import dev.jwall64.mdcfg.ConfigPrimitive;
 import dev.jwall64.mdcfg.ConfigSection;
 import dev.jwall64.mdcfg.serializer.ConfigContext;
-import dev.jwall64.mdcfg.sql.BuiltinDatabaseTypes;
-import dev.jwall64.mdcfg.sql.DatabaseType;
-import dev.jwall64.mdcfg.sql.SqlConnectionInfo;
+import dev.jwall64.mdcfg.sqlv2.BuiltinDatabaseTypes;
+import dev.jwall64.mdcfg.sqlv2.DatabaseType;
+import dev.jwall64.mdcfg.sqlv2.SqlConnectionInfo;
 
 public class TestBuiltinDatabaseTypes {
 

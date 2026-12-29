@@ -15,8 +15,8 @@ import org.junit.jupiter.api.Assertions;
 
 import com.zaxxer.hikari.HikariDataSource;
 
-import dev.jwall64.mdcfg.sql.SqlConnectionInfo;
-import dev.jwall64.mdcfg.sql.SqlConnectionManager;
+import dev.jwall64.mdcfg.sqlv2.SqlConnectionInfo;
+import dev.jwall64.mdcfg.sqlv2.SqlConnectionManager;
 
 final class TestUtil {
 

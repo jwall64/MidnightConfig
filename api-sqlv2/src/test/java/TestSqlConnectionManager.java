@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 import com.zaxxer.hikari.HikariDataSource;
 
 import dev.jwall64.mdcfg.ConfigSection;
-import dev.jwall64.mdcfg.sql.BuiltinDatabaseTypes;
-import dev.jwall64.mdcfg.sql.SqlConnectionManager;
+import dev.jwall64.mdcfg.sqlv2.BuiltinDatabaseTypes;
+import dev.jwall64.mdcfg.sqlv2.SqlConnectionManager;
 
 public class TestSqlConnectionManager {
 

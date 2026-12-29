@@ -9,10 +9,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import dev.jwall64.mdcfg.serializer.Serializer;
-import dev.jwall64.mdcfg.sql.BuiltinDatabaseTypes;
-import dev.jwall64.mdcfg.sql.DatabaseType;
-import dev.jwall64.mdcfg.sql.SqlConnectionInfo;
-import dev.jwall64.mdcfg.sql.SqlStatement;
+import dev.jwall64.mdcfg.sqlv2.BuiltinDatabaseTypes;
+import dev.jwall64.mdcfg.sqlv2.DatabaseType;
+import dev.jwall64.mdcfg.sqlv2.SqlConnectionInfo;
+import dev.jwall64.mdcfg.sqlv2.SqlStatement;
 
 public class TestSqlStatement {
 

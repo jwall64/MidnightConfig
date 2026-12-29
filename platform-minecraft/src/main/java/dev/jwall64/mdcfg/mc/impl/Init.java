@@ -11,10 +11,8 @@ import dev.jwall64.mdcfg.mc.api.ServerConfigFolders;
 import dev.jwall64.mdcfg.serializer.ConfigContext;
 import dev.jwall64.mdcfg.serializer.SerializeResult;
 import dev.jwall64.mdcfg.sql.DatabasePreset;
-import dev.jwall64.mdcfg.sql.PresetRegistry;
+import dev.jwall64.mdcfg.sqlv2.PresetRegistry;
 
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Init implements ModInitializer {
@@ -30,7 +28,8 @@ public class Init implements ModInitializer {
                             new DatabasePreset("h2", "default", null, null, null, null, new ConfigSection()),
                             DatabasePreset.SERIALIZER
                     )
-            );
+            )
+            .with("db_presets", new ConfigSection());
 
     @Override
     public void onInitialize() {
@@ -46,12 +45,22 @@ public class Init implements ModInitializer {
             FileWrapper<ConfigObject> config = ServerConfigFolders.FILE_CODEC_REGISTRY.findOrCreate(ConfigContext.INSTANCE, "config", configDir, DEFAULTS);
             config.load();
 
-            SerializeResult<PresetRegistry> reg = PresetRegistry.serializer(configDir).deserialize(ConfigContext.INSTANCE, config.getRoot());
+
+            SerializeResult<dev.jwall64.mdcfg.sql.PresetRegistry> reg = dev.jwall64.mdcfg.sql.PresetRegistry.serializer(configDir).deserialize(ConfigContext.INSTANCE, config.getRoot());
             if(reg.isComplete()) {
                 ((ServerExtension) server).setPresetRegistry(reg.getOrThrow());
             } else {
                 log.error("Unable to parse preset registry!", reg.getError());
             }
+
+
+            SerializeResult<PresetRegistry> regv2 = PresetRegistry.SERIALIZER.deserialize(ConfigContext.INSTANCE, config.getRoot());
+            if(regv2.isComplete()) {
+                ((ServerExtension) server).setPresetRegistryV2(regv2.getOrThrow());
+            } else {
+                log.error("Unable to parse preset registry v2!", regv2.getError());
+            }
+
         });
     }
 }

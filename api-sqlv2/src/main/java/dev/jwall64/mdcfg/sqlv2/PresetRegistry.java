@@ -1,4 +1,4 @@
-package dev.jwall64.mdcfg.sql;
+package dev.jwall64.mdcfg.sqlv2;
 
 import java.util.Map;
 import java.util.Optional;
@@ -30,6 +30,15 @@ public class PresetRegistry {
         cfg = cfg.copy();
         cfg.fillOverwrite(overrides);
         return SqlConnectionManager.create(cfg);
+    }
+
+    public Optional<SqlConnectionManager> create(ConfigSection config) {
+        Optional<String> preset = config.getOptional("preset", Serializer.STRING);
+        if(preset.isPresent()) {
+            return create(preset.get(), config);
+        } else {
+            return SqlConnectionManager.create(config);
+        }
     }
 
     public static final Serializer<PresetRegistry> SERIALIZER = ConfigSection.SERIALIZER.mapOf().<PresetRegistry>flatMap(pr -> pr.presets, PresetRegistry::new);

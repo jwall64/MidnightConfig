@@ -1,4 +1,4 @@
-package dev.jwall64.mdcfg.sql;
+package dev.jwall64.mdcfg.sqlv2;
 
 import dev.jwall64.mdcfg.registry.Registry;
 import dev.jwall64.mdcfg.serializer.SerializeContext;

@@ -1,4 +1,4 @@
-package dev.jwall64.mdcfg.sql;
+package dev.jwall64.mdcfg.sqlv2;
 
 import java.sql.Connection;
 import java.sql.SQLException;

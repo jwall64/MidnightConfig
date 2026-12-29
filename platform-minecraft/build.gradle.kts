@@ -30,14 +30,22 @@ dependencies {
 
     api(project(":api"))
     api(project(":api-sql"))
+    api(project(":api-sqlv2"))
     api(project(":codec-json"))
     api(project(":codec-binary"))
 
     shadow(project(":api")) { isTransitive = false }
     shadow(project(":api-sql")) { isTransitive = false }
+    shadow(project(":api-sqlv2")) { isTransitive = false }
     shadow(project(":codec-json")) { isTransitive = false }
     shadow(project(":codec-binary")) { isTransitive = false }
+
     shadow(libs.zstd.jni)
+    shadow(libs.h2)
+    shadow(libs.sqlite.jdbc)
+    shadow(libs.postgresql)
+    shadow(libs.mysql.connector)
+    shadow(libs.hikari)
 
     compileOnly(libs.jetbrains.annotations)
     implementation(libs.slf4j.api)
