@@ -16,6 +16,11 @@ import dev.jwall64.mdcfg.serializer.ConfigContext;
 
 public record SqlConnectionManager(DataSource dataSource, DatabaseType<?> type) {
 
+    static {
+        // Ensure built-in database types are registered before deserializing configs
+        BuiltinDatabaseTypes.MYSQL.id();
+    }
+
     public Connection connect() throws SQLException {
         return dataSource.getConnection();
     }

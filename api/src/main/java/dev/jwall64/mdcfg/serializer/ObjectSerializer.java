@@ -122,8 +122,10 @@ public class ObjectSerializer<T> implements Serializer<T> {
             C val = context.get(key, value);
             if(context.isNull(val)) {
                 for(String s : alternateKeys) {
-                    val = context.get(s, value);
-                    if(!context.isNull(val)) break;
+                    C alt = context.get(s, value);
+                    if(!context.isNull(alt)) {
+                        return serializer.deserialize(context, alt).mapError(error -> SerializeResult.failure("Unable to deserialize value with key " + s + "! " + error));
+                    }
                 }
             } else {
                 return serializer.deserialize(context, val).mapError(error -> SerializeResult.failure("Unable to deserialize value with key " + key + "! " + error));

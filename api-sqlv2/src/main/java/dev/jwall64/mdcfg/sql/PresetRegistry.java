@@ -32,10 +32,5 @@ public class PresetRegistry {
         return SqlConnectionManager.create(cfg);
     }
 
-
-    public static final Serializer<PresetRegistry> SERIALIZER = 
-        ConfigSection.SERIALIZER.mapOf()
-            .<PresetRegistry>flatMap(pr -> pr.presets, PresetRegistry::new);
-
-
+    public static final Serializer<PresetRegistry> SERIALIZER = ConfigSection.SERIALIZER.mapOf().<PresetRegistry>flatMap(pr -> pr.presets, PresetRegistry::new);
 }

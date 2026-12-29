@@ -1,6 +1,5 @@
 plugins {
     id("build.library")
-    id("build.multiversion")
     id("build.publish")
 }
 
