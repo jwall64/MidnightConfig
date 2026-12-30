@@ -1,15 +1,13 @@
 import buildlogic.Utils
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 import net.fabricmc.loom.task.RemapJarTask
-import net.fabricmc.loom.task.RemapSourcesJarTask
 
 plugins {
     id("build.common")
-    id("build.shadow")
     id("net.fabricmc.fabric-loom")
-    id("com.gradleup.shadow")
+    id("maven-publish")
 }
-
 
 fabricApi {
     configureTests {
@@ -71,14 +69,72 @@ loom {
 val archiveName = Utils.getArchiveName(project)
 Utils.setupResources(project, rootProject, "fabric.mod.json")
 
-tasks.named<Jar>("jar") {
-    archiveBaseName.set(archiveName)
-    archiveClassifier.set("partial")
+
+val jarTask = tasks.named<Jar>("jar")
+
+val mavenJar by tasks.registering(Jar::class) {
+    dependsOn(jarTask)
+    inputs.file(jarTask.flatMap { it.archiveFile })
+
+    archiveClassifier.set("maven")
+
+    from({ zipTree(jarTask.get().archiveFile.get().asFile) }) {
+        exclude("META-INF/jars/**")
+    }
+
+    doLast {
+        val outJar = archiveFile.get().asFile
+        val tempDir = temporaryDir.resolve("stripped")
+        delete(tempDir)
+
+        copy {
+            from(zipTree(outJar))
+            into(tempDir)
+        }
+
+        val modJsonFile = tempDir.resolve("fabric.mod.json")
+        if (modJsonFile.exists()) {
+            @Suppress("UNCHECKED_CAST")
+            val json = JsonSlurper().parse(modJsonFile) as MutableMap<String, Any?>
+            if (json.remove("jars") != null) {
+                modJsonFile.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(json)))
+            }
+        }
+
+        ant.invokeMethod(
+            "zip",
+            mapOf("destfile" to outJar, "basedir" to tempDir)
+        )
+    }
 }
 
-tasks.named<ShadowJar>("shadowJar") {
-    enabled = true
-    archiveBaseName.set(archiveName)
-    archiveClassifier.set("")
+
+publishing {
+    publications.create<MavenPublication>("maven") {
+        artifactId = if(rootProject == project) {
+            project.name
+        } else {
+            rootProject.name + "-" + project.name
+        }
+        artifact(mavenJar) {
+            builtBy(mavenJar)
+            classifier = null
+        }
+    }
+
+    if (project.hasProperty("pubUrl")) {
+
+        var url: String = project.properties["pubUrl"] as String
+        url += if((version as String).endsWith("-SNAPSHOT")) {
+            "snapshots"
+        } else {
+            "releases"
+        }
+
+        repositories.maven(url) {
+            name = "pub"
+            credentials(PasswordCredentials::class.java)
+        }
+    }
 }
 
