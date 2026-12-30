@@ -23,6 +23,7 @@ public class BuiltinDatabaseTypes {
         @Override
         public SqlConnectionInfo getConnectionInfo(MySqlConfig config) {
             return new SqlConnectionInfo(
+                "com.mysql.cj.jdbc.Driver",
                 "jdbc:mysql://" + config.host() + ":" + config.port() + "/" + config.database(),
                 config.username(),
                 config.password(),
@@ -54,6 +55,7 @@ public class BuiltinDatabaseTypes {
             String url = config.url();
             if(url != null && !url.startsWith("jdbc:h2:")) url = "jdbc:h2:" + normalizeH2Url(url);
             return new SqlConnectionInfo(
+                "org.h2.Driver",
                 url,
                 config.username(),
                 config.password(),
@@ -105,6 +107,7 @@ public class BuiltinDatabaseTypes {
             String url = config.url();
             if(url != null && !url.startsWith("jdbc:sqlite:")) url = "jdbc:sqlite:" + url;
             return new SqlConnectionInfo(
+                "org.sqlite.JDBC",
                 url,
                 null,
                 null,
@@ -136,6 +139,7 @@ public class BuiltinDatabaseTypes {
         @Override
         public SqlConnectionInfo getConnectionInfo(PostgresConfig config) {
             return new SqlConnectionInfo(
+                "org.postgresql.Driver",
                 "jdbc:postgresql://" + config.host() + ":" + config.port() + "/" + config.database(),
                 config.username(),
                 config.password(),

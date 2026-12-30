@@ -51,21 +51,4 @@ public interface DatabaseType<T> {
     static Serializer<DatabaseType<?>> SERIALIZER = TYPES.byIdSerializer();
     static Serializer<Prefab<?>> PREFAB_SERIALIZER = TYPES.byIdSerializer().fieldOf("type").dispatch((ctx, type) -> type.prefabSerializer(), (ctx, prefab) -> prefab.type());
 
-    // new Serializer<>() {
-    //
-    //     @Override
-    //     public <O> SerializeResult<O> serialize(SerializeContext<O> context, Prefab<?> value) {
-    //         return serializePrefab(context, value);
-    //     }
-    //
-    //     @Override
-    //     public <O> SerializeResult<Prefab<?>> deserialize(SerializeContext<O> context, O value) {
-    //         if(context.isNull(value) || !context.isMap(value)) {
-    //             return SerializeResult.failure("Unable to deserialize prefab: expected a config map!");
-    //         }
-    //         return SERIALIZER.deserialize(context, context.get("type", value))
-    //                 .map(type -> type.prefabSerializer().deserialize(context, value));
-    //     }
-    // };
-
 }

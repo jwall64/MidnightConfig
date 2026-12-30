@@ -41,6 +41,15 @@ public record SqlConnectionManager(DataSource dataSource, DatabaseType<?> type) 
 
             SqlConnectionInfo info = pf.getConnectionInfo();
 
+            if(info.driverClassName() != null) {
+                try {
+                    Class.forName(info.driverClassName(), true, SqlConnectionManager.class.getClassLoader());
+                } catch (ClassNotFoundException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+
+
             HikariConfig cfg = new HikariConfig();
             cfg.setJdbcUrl(info.jdbcUrl());
             cfg.setUsername(info.username());

@@ -73,19 +73,19 @@ public class TestBuiltinDatabaseTypes {
 
             String bare = h2Url(dirName + "/bare_h2");
             Assertions.assertEquals("jdbc:h2:./" + dirName + "/bare_h2", bare);
-            assertConnectable(new SqlConnectionInfo(bare, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", bare, null, null, null));
 
             String bareFilePrefix = h2Url("file:" + dirName + "/bare_file_h2");
             Assertions.assertEquals("jdbc:h2:file:./" + dirName + "/bare_file_h2", bareFilePrefix);
-            assertConnectable(new SqlConnectionInfo(bareFilePrefix, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", bareFilePrefix, null, null, null));
 
             String explicit = h2Url("./" + dirName + "/explicit_h2;MODE=MySQL");
             Assertions.assertEquals("jdbc:h2:./" + dirName + "/explicit_h2;MODE=MySQL", explicit);
-            assertConnectable(new SqlConnectionInfo(explicit, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", explicit, null, null, null));
 
             String absolute = h2Url(dir.toAbsolutePath().resolve("absolute_h2").toString());
             Assertions.assertEquals("jdbc:h2:" + dir.toAbsolutePath().resolve("absolute_h2"), absolute);
-            assertConnectable(new SqlConnectionInfo(absolute, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", absolute, null, null, null));
         } finally {
             TestUtil.deleteRecursively(dir);
         }
@@ -132,20 +132,20 @@ public class TestBuiltinDatabaseTypes {
 
             String bare = sqliteUrl("file", dirName + "/bare_sqlite.db");
             Assertions.assertEquals("jdbc:sqlite:" + dirName + "/bare_sqlite.db", bare);
-            assertConnectable(new SqlConnectionInfo(bare, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", bare, null, null, null));
             Assertions.assertTrue(Files.exists(Paths.get(dirName, "bare_sqlite.db")));
 
             String explicit = sqliteUrl("url", "./" + dirName + "/explicit_sqlite.db");
             Assertions.assertEquals("jdbc:sqlite:./" + dirName + "/explicit_sqlite.db", explicit);
-            assertConnectable(new SqlConnectionInfo(explicit, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", explicit, null, null, null));
 
             String filePrefix = sqliteUrl("url", "file:" + dirName + "/file_prefix_sqlite.db");
             Assertions.assertEquals("jdbc:sqlite:file:" + dirName + "/file_prefix_sqlite.db", filePrefix);
-            assertConnectable(new SqlConnectionInfo(filePrefix, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", filePrefix, null, null, null));
 
             String absolute = sqliteUrl("path", dir.toAbsolutePath().resolve("absolute_sqlite.db").toString());
             Assertions.assertEquals("jdbc:sqlite:" + dir.toAbsolutePath().resolve("absolute_sqlite.db"), absolute);
-            assertConnectable(new SqlConnectionInfo(absolute, null, null, null));
+            assertConnectable(new SqlConnectionInfo("org.h2.Driver", absolute, null, null, null));
         } finally {
             TestUtil.deleteRecursively(dir);
             Files.deleteIfExists(Paths.get("test_sqlite.db"));
