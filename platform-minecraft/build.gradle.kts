@@ -3,6 +3,7 @@ import buildlogic.Utils
 plugins {
     id("build.library")
     id("build.fabric")
+    id("build.publish")
 }
 
 loom {
@@ -24,7 +25,7 @@ dependencies {
         "fabric-lifecycle-events-v1"
     )
     for(mod in apiModules) {
-        api(fabricApi.module(mod, "${fabricApiVersion}"))
+        api(include(fabricApi.module(mod, "${fabricApiVersion}"))!!)
     }
 
     api(project(":api"))
@@ -33,18 +34,18 @@ dependencies {
     api(project(":codec-json"))
     api(project(":codec-binary"))
 
-    include(project(":api")) { isTransitive = false }
-    include(project(":api-sql")) { isTransitive = false }
-    include(project(":api-sqlv2")) { isTransitive = false }
-    include(project(":codec-json")) { isTransitive = false }
-    include(project(":codec-binary")) { isTransitive = false }
+    shadow(project(":api")) { isTransitive = false }
+    shadow(project(":api-sql")) { isTransitive = false }
+    shadow(project(":api-sqlv2")) { isTransitive = false }
+    shadow(project(":codec-json")) { isTransitive = false }
+    shadow(project(":codec-binary")) { isTransitive = false }
 
-    include(libs.zstd.jni)
-    include(libs.h2)
-    include(libs.sqlite.jdbc)
-    include(libs.postgresql)
-    include(libs.mysql.connector)
-    include(libs.hikari)
+    shadow(libs.zstd.jni)
+    shadow(libs.h2)
+    shadow(libs.sqlite.jdbc)
+    shadow(libs.postgresql)
+    shadow(libs.mysql.connector)
+    shadow(libs.hikari)
 
     compileOnly(libs.jetbrains.annotations)
     implementation(libs.slf4j.api)

@@ -1,12 +1,12 @@
 import buildlogic.Utils
-import groovy.json.JsonOutput
-import groovy.json.JsonSlurper
-import net.fabricmc.loom.task.RemapJarTask
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     id("build.common")
     id("net.fabricmc.fabric-loom")
-    id("maven-publish")
+    id("com.gradleup.shadow")
 }
 
 fabricApi {
@@ -69,72 +69,51 @@ loom {
 val archiveName = Utils.getArchiveName(project)
 Utils.setupResources(project, rootProject, "fabric.mod.json")
 
-
-val jarTask = tasks.named<Jar>("jar")
-
 val mavenJar by tasks.registering(Jar::class) {
-    dependsOn(jarTask)
-    inputs.file(jarTask.flatMap { it.archiveFile })
+    group = "build"
+    description = "Builds a plain jar for Maven publishing without shaded dependencies or nested jars."
+    archiveBaseName.set(Utils.getArchiveName(project))    
+    destinationDirectory.set(layout.buildDirectory.dir("maven"))
+    archiveClassifier.set("")
+    from(sourceSets.main.get().output)
+    manifest.from(tasks.jar.get().manifest)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 
-    archiveClassifier.set("maven")
-
-    from({ zipTree(jarTask.get().archiveFile.get().asFile) }) {
+tasks {
+    shadowJar {
+        configurations = listOf(project.configurations.shadow.get())
+        archiveClassifier.set("shadow")
         exclude("META-INF/jars/**")
+        exclude("fabric-installer*")
+        exclude("fabric.mod.json")
+        exclude("*.mixins.json")
+        exclude("*.accesswidener")
     }
 
-    doLast {
-        val outJar = archiveFile.get().asFile
-        val tempDir = temporaryDir.resolve("stripped")
-        delete(tempDir)
-
-        copy {
-            from(zipTree(outJar))
-            into(tempDir)
+    jar {
+        archiveClassifier.set("")
+        dependsOn(shadowJar)
+        from(shadowJar.map { zipTree(it.archiveFile) }) {
+            exclude("META-INF/MANIFEST.MF")
         }
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
 
-        val modJsonFile = tempDir.resolve("fabric.mod.json")
-        if (modJsonFile.exists()) {
-            @Suppress("UNCHECKED_CAST")
-            val json = JsonSlurper().parse(modJsonFile) as MutableMap<String, Any?>
-            if (json.remove("jars") != null) {
-                modJsonFile.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(json)))
-            }
-        }
-
-        ant.invokeMethod(
-            "zip",
-            mapOf("destfile" to outJar, "basedir" to tempDir)
-        )
+    assemble {
+        dependsOn(jar)
     }
 }
 
-
-publishing {
-    publications.create<MavenPublication>("maven") {
-        artifactId = if(rootProject == project) {
-            project.name
-        } else {
-            rootProject.name + "-" + project.name
-        }
-        artifact(mavenJar) {
-            builtBy(mavenJar)
-            classifier = null
-        }
-    }
-
-    if (project.hasProperty("pubUrl")) {
-
-        var url: String = project.properties["pubUrl"] as String
-        url += if((version as String).endsWith("-SNAPSHOT")) {
-            "snapshots"
-        } else {
-            "releases"
-        }
-
-        repositories.maven(url) {
-            name = "pub"
-            credentials(PasswordCredentials::class.java)
-        }
-    }
+shadow {
+    addShadowVariantIntoJavaComponent = false
 }
 
+configurations.apiElements {
+    outgoing.artifacts.clear()
+    outgoing.artifact(mavenJar)
+}
+configurations.runtimeElements {
+    outgoing.artifacts.clear()
+    outgoing.artifact(mavenJar)
+}

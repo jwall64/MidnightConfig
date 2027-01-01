@@ -10,6 +10,7 @@ publishing {
         } else {
             rootProject.name + "-" + project.name
         }
+
         from(components["java"])
     }
 
